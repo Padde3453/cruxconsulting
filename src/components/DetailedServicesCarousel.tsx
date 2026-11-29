@@ -102,10 +102,10 @@ const DetailedServicesCarousel = () => {
                   className="shrink-0 px-3"
                   style={{ width: `${100 / perView}%` }}
                 >
-                  <div className="group bg-gradient-to-br from-gray-800/60 to-gray-700/35 backdrop-blur-md border border-gray-600/40 hover:border-brand-blue/60 rounded-2xl p-8 lg:p-10 flex flex-col h-full min-h-[420px] transition-colors duration-300">
-                    <div className="flex items-start gap-5 mb-6">
-                      <div className="w-14 h-14 shrink-0 flex items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                        <IconComponent className="w-7 h-7 text-brand-blue" />
+                  <div className="group bg-gradient-to-br from-gray-800/60 to-gray-700/35 backdrop-blur-md border border-gray-600/40 hover:border-brand-blue/60 rounded-2xl p-6 lg:p-8 flex flex-col h-full transition-colors duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="w-11 h-11 shrink-0 flex items-center justify-center rounded-xl bg-white/5 border border-white/10">
+                        <IconComponent className="w-6 h-6 text-brand-blue" />
                       </div>
                       <h3
                         className="text-2xl lg:text-3xl font-bold text-white leading-tight hyphens-auto break-words"
@@ -114,7 +114,7 @@ const DetailedServicesCarousel = () => {
                         {service.title}
                       </h3>
                     </div>
-                    <p className="text-gray-300 mb-8 flex-grow text-base lg:text-lg leading-relaxed">
+                    <p className="text-gray-300 mb-6 flex-grow text-base lg:text-lg leading-relaxed">
                       {service.description}
                     </p>
                     <Button asChild variant="secondary" className="w-full mt-auto">
