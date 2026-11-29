@@ -56,6 +56,14 @@ const Footer = () => {
           >
             {t('footer.privacyPolicy')}
           </Link>
+          <span className="text-gray-500">•</span>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+            className="text-gray-400 hover:text-white transition-colors text-sm"
+          >
+            {t('footer.cookieSettings')}
+          </button>
         </div>
         <div className="flex items-center">
           <p className="text-gray-500 text-sm">

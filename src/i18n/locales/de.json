@@ -527,7 +527,8 @@
   "footer": {
     "privacyPolicy": "Datenschutzerklärung",
     "impressum": "Impressum",
-    "copyright": "© {{year}} Crux Consulting. Alle Rechte vorbehalten."
+    "copyright": "© {{year}} Crux Consulting. Alle Rechte vorbehalten.",
+    "cookieSettings": "Cookie-Einstellungen"
   },
   "impressum": {
     "title": "Impressum",
@@ -604,9 +605,13 @@
     },
     "cookies": {
       "title": "Cookies und ähnliche Technologien",
-      "paragraph1": "Unsere Website verwendet nur unbedingt erforderliche Cookies, die für den technischen Betrieb der Website wesentlich sind. Diese Cookies sind für die grundlegende Website-Funktionalität erforderlich und benötigen nicht Ihre Zustimmung.",
-      "paragraph2": "Wir verwenden ein funktionales Cookie zur Speicherung von Sidebar-Einstellungen, das nach 7 Tagen abläuft. Dieses Cookie wird als unbedingt erforderlich für die Bereitstellung des von Ihnen angeforderten Dienstes betrachtet.",
-      "paragraph3": "Wir verwenden keine Cookies für Marketing-, Analyse- oder Tracking-Zwecke, die Ihre Zustimmung gemäß DSGVO-Bestimmungen erfordern würden."
+      "p": [
+        "Beim ersten Besuch fragen wir Sie über ein Cookie-Banner, ob Sie Statistik und Marketing zustimmen. Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ im Footer ändern. Ihre Auswahl wird in Ihrem Browser 6 Monate nach einer Ablehnung und 12 Monate nach einer Zustimmung gespeichert.",
+        "Notwendig: Unser Hosting-Anbieter setzt ein unbedingt erforderliches Cookie. Es stellt sicher, dass jede Seite, die Sie laden, aus derselben Version der Website stammt. Es enthält keine Informationen über Sie und läuft innerhalb von 7 Tagen ab. Ihre Cookie-Auswahl selbst wird im lokalen Speicher Ihres Browsers abgelegt.",
+        "Besucherstatistik (Lovable): Wir zählen grundlegende Besuchsstatistiken für alle Besucher, unabhängig von Ihrer Auswahl im Cookie-Banner: besuchte Seiten, Herkunft des Besuchs, Land, Browser, Betriebssystem, Gerätetyp, Verweildauer, Ladegeschwindigkeit und Fehler. Dies verwendet keine Cookies, speichert nichts auf Ihrem Gerät, speichert keine IP-Adressen und identifiziert Sie nicht. Wo wir zuerst fragen, erfassen wir Klicks erst nach Ihrer Zustimmung. Anderswo erfassen wir sie, bis Sie widersprechen. Sendet Ihr Browser ein Global-Privacy-Control-Signal, erfassen wir sie nie. Detaildaten werden 90 Tage, Tageszusammenfassungen ein Jahr gespeichert. Lovable erhebt diese Daten für uns. Die Datenschutzerklärung von Lovable (https://lovable.dev/privacy) erklärt, wie Lovable damit umgeht.",
+        "Google Tag Manager (Google Ireland Ltd.): Über den Tag Manager können Statistik- und Marketing-Dienste von Google geladen werden. Wir nutzen den Google Consent Mode: Ohne Ihre Zustimmung setzen diese Dienste keine Statistik- oder Werbe-Cookies. Dabei können Daten an Google übermittelt werden, auch in die USA.",
+        "Apollo.io (Apollo.io, Inc., USA): Nur wenn Sie Marketing zustimmen, laden wir das Apollo-Tracking. Es setzt Cookies und kann anhand Ihrer IP-Adresse erkennen, von welchem Unternehmen ein Besuch stammt. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit widerrufen können."
+      ]
     },
     "newsletter": {
       "title": "Newsletter (beehiiv)",
@@ -848,5 +853,22 @@
     "contactError": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.",
     "sentTitle": "Nachricht gesendet!",
     "sentText": "Vielen Dank für Ihre Nachricht! Wir melden uns in Kürze bei Ihnen."
+  },
+  "cookieBanner": {
+    "title": "Cookies & Datenschutz",
+    "text": "Wir zählen Besuche, ohne Sie zu identifizieren. Wenn Sie zustimmen, messen wir zusätzlich Klicks und nutzen Marketing-Dienste, die Cookies setzen.",
+    "privacy": "Datenschutzerklärung",
+    "accept": "Alle akzeptieren",
+    "reject": "Alle ablehnen",
+    "settings": "Cookie-Einstellungen",
+    "save": "Auswahl speichern",
+    "necessary": "Notwendig",
+    "necessaryDesc": "Für den Betrieb der Website erforderlich. Immer aktiv.",
+    "alwaysOn": "Immer aktiv",
+    "analytics": "Statistik, bereitgestellt von Lovable und Google",
+    "analyticsDesc": "Hilft uns zu verstehen, wie die Website genutzt wird, inklusive Klicks.",
+    "advertising": "Marketing, bereitgestellt von Google und Apollo.io",
+    "advertisingDesc": "Erkennt, von welchen Unternehmen Besuche stammen, und misst Werbung.",
+    "gpc": "Ihr Browser sendet ein Datenschutzsignal (Global Privacy Control). Statistik und Marketing bleiben deshalb ausgeschaltet."
   }
 }

@@ -26,6 +26,7 @@ import { TenderAssistantRoute, SolutionRoute, LegacyTenderRedirect } from "./rou
 import InstagramPost from "./pages/InstagramPost";
 import LoadingScreen from "./components/LoadingScreen";
 import NewsletterPopup from "./components/NewsletterPopup";
+import CookieBanner from "./components/CookieBanner";
 import { Navigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import { HelmetProvider } from 'react-helmet-async';
@@ -71,6 +72,7 @@ const App = () => {
           <BrowserRouter>
             <ScrollToTop />
             {!showLoading && <NewsletterPopup />}
+            <CookieBanner />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
