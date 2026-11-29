@@ -275,14 +275,14 @@ const TenderSearchAssistant = ({ lang }: { lang?: Lang }) => {
             {references.map((r, i) => (
               <Card
                 key={r.key}
-                className={`bg-gradient-to-br from-brand-blue/10 to-brand-green/5 border-brand-blue/30 p-8 ${reveal(refs.isVisible)}`}
+                className={`dark bg-secondary text-card-foreground bg-gradient-to-br from-brand-blue/10 to-brand-green/5 border-brand-blue/30 p-8 ${reveal(refs.isVisible)}`}
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
                 <p className="text-6xl font-bold bg-gradient-to-r from-brand-blue to-brand-green bg-clip-text text-transparent mb-2">
                   <CountUp target={r.value} suffix={r.suffix} />
                 </p>
-                <p className="text-lg font-semibold text-white mb-4">{t(`tenderSearch.references.${r.key}.label`)}</p>
-                <p className="text-gray-300 leading-relaxed">{t(`tenderSearch.references.${r.key}.text`)}</p>
+                <p className="text-lg font-semibold text-card-foreground mb-4">{t(`tenderSearch.references.${r.key}.label`)}</p>
+                <p className="text-muted-foreground leading-relaxed">{t(`tenderSearch.references.${r.key}.text`)}</p>
               </Card>
             ))}
           </div>
