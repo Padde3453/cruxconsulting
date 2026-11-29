@@ -95,6 +95,7 @@ const CookieBanner = () => {
                 id={`consent-${p}`}
                 checked={!privacyBlocked && toggles[p]}
                 disabled={privacyBlocked}
+                className="data-[state=checked]:bg-[#01937F] data-[state=unchecked]:bg-gray-600"
                 onCheckedChange={(v) => setToggles((s) => ({ ...s, [p]: v }))}
               />
             </div>
