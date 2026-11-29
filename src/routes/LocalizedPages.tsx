@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import TenderAssistant from '@/pages/services/TenderAssistant';
+import TenderSearchAssistant from '@/pages/services/TenderSearchAssistant';
 import SolutionPageView from '@/pages/SolutionPage';
 import NotFound from '@/pages/NotFound';
 import { getSolutionPage } from '@/data/solutions';
@@ -21,6 +22,11 @@ export const useUrlLanguage = (lang: Lang) => {
 export const TenderAssistantRoute = ({ lang }: { lang: Lang }) => {
   useUrlLanguage(lang);
   return <TenderAssistant lang={lang} />;
+};
+
+export const TenderSearchRoute = ({ lang }: { lang: Lang }) => {
+  useUrlLanguage(lang);
+  return <TenderSearchAssistant lang={lang} />;
 };
 
 export const SolutionRoute = ({ lang }: { lang: Lang }) => {

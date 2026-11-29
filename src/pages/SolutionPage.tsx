@@ -14,17 +14,17 @@ import { buildServicePageGraph } from '@/lib/structuredData';
 const UI = {
   de: {
     home: 'Startseite',
-    tender: 'Ausschreibungsassistent',
+    tender: 'Ausschreibungs-Ausfüll-Assistent',
     ctaTitle: 'An einer echten Ausschreibung ausprobieren?',
-    ctaText: 'Buchen Sie eine kostenlose Demo. Wir zeigen Ihnen den Ausschreibungsassistenten gern an einem Beispiel aus Ihrem Alltag.',
+    ctaText: 'Buchen Sie eine kostenlose Demo. Wir zeigen Ihnen den Ausschreibungs-Ausfüll-Assistenten gern an einem Beispiel aus Ihrem Alltag.',
     ctaButton: 'Demo buchen',
     breadcrumb: 'Brotkrumennavigation',
   },
   en: {
     home: 'Home',
-    tender: 'Tender Assistant',
+    tender: 'Tender Fill Assistant',
     ctaTitle: 'Want to try it on a real tender?',
-    ctaText: 'Book a free demo. We are happy to show you the Tender Assistant using an example from your day-to-day work.',
+    ctaText: 'Book a free demo. We are happy to show you the Tender Fill Assistant using an example from your day-to-day work.',
     ctaButton: 'Book a demo',
     breadcrumb: 'Breadcrumb',
   },

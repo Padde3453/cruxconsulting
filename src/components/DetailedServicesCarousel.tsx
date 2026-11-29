@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ROUTE_PATHS } from '@/data/localizedRoutes';
+import ServiceName from '@/components/ServiceName';
 import { Button } from '@/components/ui/button';
 import {
   Bot,
@@ -10,6 +11,7 @@ import {
   Settings,
   Scale,
   FileSearch,
+  Search,
   Plus,
   ChevronLeft,
   ChevronRight,
@@ -23,7 +25,13 @@ const DetailedServicesCarousel = () => {
 
   const services = [
     {
-      title: t('tenderAssistant.title'),
+      title: <ServiceName name={t('tenderSearch.title')} highlight={t('tenderSearch.titleHighlight')} tone="blue" />,
+      description: t('tenderSearch.shortDescription'),
+      path: ROUTE_PATHS.tenderSearch[currentLang],
+      icon: Search,
+    },
+    {
+      title: <ServiceName name={t('tenderAssistant.title')} highlight={t('tenderAssistant.titleHighlight')} tone="green" />,
       description: t('tenderAssistant.shortDescription'),
       path: ROUTE_PATHS.tenderAssistant[currentLang],
       icon: FileSearch,

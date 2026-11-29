@@ -15,6 +15,7 @@ export interface LocalizedRouteGroup {
 
 export const ROUTE_PATHS = {
   tenderAssistant: { de: '/de/services/tender-assistant', en: '/en/services/tender-assistant' },
+  tenderSearch: { de: '/de/services/tender-search-assistant', en: '/en/services/tender-search-assistant' },
   tenderAnalysis: { de: '/de/loesungen/ausschreibungen-analysieren', en: '/en/solutions/tender-analysis' },
   tenderAutofill: {
     de: '/de/loesungen/ausschreibungsformulare-ausfuellen',
@@ -33,6 +34,7 @@ export const LEGACY_TENDER_PATH = '/services/tender-assistant';
 
 export const localizedRouteGroups: LocalizedRouteGroup[] = [
   { id: 'tender-assistant', paths: ROUTE_PATHS.tenderAssistant, lastmod: '2026-10-08', priority: 0.9 },
+  { id: 'tender-search', paths: ROUTE_PATHS.tenderSearch, lastmod: '2026-11-29', priority: 0.9 },
   { id: 'tender-analysis', paths: ROUTE_PATHS.tenderAnalysis, lastmod: '2026-10-08', priority: 0.7 },
   { id: 'tender-autofill', paths: ROUTE_PATHS.tenderAutofill, lastmod: '2026-10-08', priority: 0.7 },
 ];

@@ -99,7 +99,7 @@ export const tenderAutofillDe: SolutionPage = {
   ],
   relatedTitle: 'Weiterführend',
   related: [
-    { label: 'Ausschreibungsassistent im Überblick', path: ROUTE_PATHS.tenderAssistant.de, description: 'Analyse, Projektmanagement und Auto-Fill in einer Lösung.' },
+    { label: 'Ausschreibungs-Ausfüll-Assistent im Überblick', path: ROUTE_PATHS.tenderAssistant.de, description: 'Analyse, Projektmanagement und Auto-Fill in einer Lösung.' },
     { label: 'Ausschreibungen mit KI analysieren', path: ROUTE_PATHS.tenderAnalysis.de, description: 'Passung, Muss-Kriterien, Fristen und Nachweise strukturiert erfassen.' },
     { label: 'So sparen Sie Stunden bei RFP-Antworten – ohne Qualitätsverlust', path: BLOG_PATHS.saveHoursOnRfp('de'), description: 'Blogartikel: KI-gestützte RFP-Automatisierung in der Praxis.' },
   ],
@@ -198,7 +198,7 @@ export const tenderAutofillEn: SolutionPage = {
   ],
   relatedTitle: 'Further reading',
   related: [
-    { label: 'Tender Assistant overview', path: ROUTE_PATHS.tenderAssistant.en, description: 'Analysis, project management and auto-fill in one solution.' },
+    { label: 'Tender Fill Assistant overview', path: ROUTE_PATHS.tenderAssistant.en, description: 'Analysis, project management and auto-fill in one solution.' },
     { label: 'Analyse tenders with AI', path: ROUTE_PATHS.tenderAnalysis.en, description: 'Capture fit, mandatory criteria, deadlines and required documents in a structured way.' },
     { label: 'How to Save Hours on RFP Responses Without Sacrificing Quality', path: BLOG_PATHS.saveHoursOnRfp('en'), description: 'Blog article: AI-assisted RFP automation in practice.' },
   ],

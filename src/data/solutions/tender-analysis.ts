@@ -95,7 +95,7 @@ export const tenderAnalysisDe: SolutionPage = {
   ],
   relatedTitle: 'Weiterführend',
   related: [
-    { label: 'Ausschreibungsassistent im Überblick', path: ROUTE_PATHS.tenderAssistant.de, description: 'Analyse, Projektmanagement und Auto-Fill in einer Lösung.' },
+    { label: 'Ausschreibungs-Ausfüll-Assistent im Überblick', path: ROUTE_PATHS.tenderAssistant.de, description: 'Analyse, Projektmanagement und Auto-Fill in einer Lösung.' },
     { label: 'Ausschreibungsformulare mit KI vorbereiten', path: ROUTE_PATHS.tenderAutofill.de, description: 'Freigegebene Daten und frühere Antworten wiederverwenden – mit fachlicher Freigabe.' },
     { label: 'Ausschreibungen: In der Theorie großartig, in der Praxis herausfordernd', path: BLOG_PATHS.tendersTheoryVsReality('de'), description: 'Blogartikel: Warum Ausschreibungen für viele Unternehmen so aufwendig sind.' },
   ],
@@ -191,7 +191,7 @@ export const tenderAnalysisEn: SolutionPage = {
   ],
   relatedTitle: 'Further reading',
   related: [
-    { label: 'Tender Assistant overview', path: ROUTE_PATHS.tenderAssistant.en, description: 'Analysis, project management and auto-fill in one solution.' },
+    { label: 'Tender Fill Assistant overview', path: ROUTE_PATHS.tenderAssistant.en, description: 'Analysis, project management and auto-fill in one solution.' },
     { label: 'Prepare tender questionnaires with AI', path: ROUTE_PATHS.tenderAutofill.en, description: 'Reuse approved data and past answers – with expert sign-off.' },
     { label: 'Tenders: Great in Theory, Tough on Companies in Reality', path: BLOG_PATHS.tendersTheoryVsReality('en'), description: 'Blog article: why tenders are so demanding for many companies.' },
   ],

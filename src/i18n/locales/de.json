@@ -715,16 +715,17 @@
     "contact": "Kontakt",
     "bookConsultation": "Beratung buchen",
     "servicesMenu": {
-      "tenderAssistant": "Ausschreibungs-Assistent",
+      "tenderAssistant": "Ausschreibungs-Ausfüll-Assistent",
       "workshops": "KI- & Automatisierungs-Workshops",
       "processAudit": "Prozess-Audit & Prozessautomatisierung",
       "automation": "Individuelle Automatisierungslösungen",
       "aiChatbot": "KI-Chatbots – intern & extern",
-      "aiCompliance": "KI-Compliance-Beratung (EU AI Act)"
+      "aiCompliance": "KI-Compliance-Beratung (EU AI Act)",
+      "tenderSearch": "Ausschreibungs-Such-Assistent"
     }
   },
   "tenderAssistant": {
-    "title": "Ausschreibungs-Assistent",
+    "title": "Ausschreibungs-Ausfüll-Assistent",
     "subtitle": "Ausschreibungen schneller prüfen, strukturiert bearbeiten und Standardangaben vorbereiten.",
     "shortDescription": "Gewinnen Sie mehr Ausschreibungen mit KI-gestütztem Projektmanagement und Auto-Fill — schneller, genauer, weniger Fehler.",
     "challengesTitle": "Die Herausforderungen",
@@ -826,7 +827,8 @@
         "label": "So sparen Sie Stunden bei RFP-Antworten – ohne Qualitätsverlust",
         "description": "Blogartikel über KI-gestützte RFP-Automatisierung."
       }
-    }
+    },
+    "titleHighlight": "Ausfüll"
   },
   "newsletter": {
     "title": "Crux Consulting Newsletter",
@@ -870,5 +872,122 @@
     "advertising": "Marketing, bereitgestellt von Google und Apollo.io",
     "advertisingDesc": "Erkennt, von welchen Unternehmen Besuche stammen, und misst Werbung.",
     "gpc": "Ihr Browser sendet ein Datenschutzsignal (Global Privacy Control). Statistik und Marketing bleiben deshalb ausgeschaltet."
+  },
+  "tenderSearch": {
+    "title": "Ausschreibungs-Such-Assistent",
+    "titleHighlight": "Such",
+    "shortDescription": "Bessere Ausschreibungen schneller finden: Die KI gleicht täglich neue Vergaben mit Ihren Leistungen ab und liefert Ihrem Vertrieb eine begründete, priorisierte Auswahl.",
+    "seo": {
+      "title": "KI-Ausschreibungssuche – passende Ausschreibungen finden | Crux Consulting",
+      "description": "KI-Ausschreibungssuche für Unternehmen: Neue Vergaben aus DTAD, Vergabe24 oder EU-, Bundes-, Landes- und kommunalen Portalen täglich mit Ihrem Firmenprofil abgleichen, übersetzen und priorisieren."
+    },
+    "subtitle": "Bessere Ausschreibungen schneller finden.",
+    "intro": "Unsere KI gleicht neue Vergaben mit Ihren Leistungen und Ihrem Unternehmen ab. Ihr Vertrieb erhält automatisch und am Tag der Veröffentlichung eine begründete und priorisierte Auswahl und sieht, wo sich ein Angebot lohnt.",
+    "answer": {
+      "title": "Kurz erklärt",
+      "text": "Der Ausschreibungs-Such-Assistent von Crux Consulting ist eine KI-gestützte Ausschreibungssuche. Er überwacht Ihre bestehende Ausschreibungsplattform oder ausgewählte öffentliche Vergabeportale, gleicht jede neue Bekanntmachung mit Ihrem Firmenprofil ab, übersetzt fremdsprachige Ausschreibungen und sendet Ihnen nur die relevanten per E-Mail – jeweils mit Begründung, Frist und Link zur Originalquelle."
+    },
+    "paths": {
+      "title": "Zwei Wege zur passenden Ausschreibung",
+      "option1": {
+        "label": "Option 1 – Mit bestehendem Zugang",
+        "title": "Ihre Ausschreibungsplattform",
+        "text": "Sie nutzen bereits eine Plattform wie DTAD oder Vergabe24? Wir werten die über Ihren Zugang verfügbaren Meldungen anhand Ihres Firmenprofils aus und übersetzen, falls nötig, alle Sprachen in Ihre Zielsprache automatisch."
+      },
+      "option2": {
+        "label": "Option 2 – Direkt aus öffentlichen Quellen",
+        "title": "Mehrere Vergabeportale bündeln",
+        "text": "Wir wählen EU-, Bundes-, Landes- und kommunale Portale passend zu Ihrem Unternehmen aus und führen ihre Bekanntmachungen in einer gemeinsamen Übersicht zusammen."
+      },
+      "both": "Auf beiden Wegen erhalten Sie passende Ausschreibungen mit Begründung, Frist und Link zur Originalquelle, passgenauer denn je und günstiger* als Option 1.",
+      "footnote": "*Manche unserer Kunden kündigen ihre Ausschreibungsplattformen komplett und wechseln mit uns zu Option 2."
+    },
+    "strengths": {
+      "title": "Was unsere Lösung so stark macht",
+      "1": {
+        "title": "Auf Sie abgestimmt",
+        "text": "Eine KI, die Ihr Unternehmen und Ihre Produkte anhand Ihrer Website, früherer Ausschreibungen und anderer Informationen kennenlernt."
+      },
+      "2": {
+        "title": "Gemeinsames Fine-Tuning",
+        "text": "Gemeinsam trainieren wir die KI weiter und passen die Anforderungen exakt auf Sie an."
+      },
+      "3": {
+        "title": "Stetige Verbesserung",
+        "text": "Sie bekommen die Ergebnisse ins Haus, per E-Mail, passend auf Sie. Sie haben Änderungswünsche oder einzelne Ergebnisse passen noch nicht ideal? Dann passen wir sie an."
+      },
+      "learns": "Das System lernt und wird immer besser."
+    },
+    "steps": {
+      "title": "So funktioniert die Ausschreibungssuche",
+      "1": {
+        "title": "Profil kennenlernen",
+        "text": "Die KI erstellt ein Firmenprofil aus Ihrer Website, früheren Ausschreibungen und den Informationen, die Sie teilen."
+      },
+      "2": {
+        "title": "Quellen überwachen",
+        "text": "Ihr bestehender Plattformzugang oder ausgewählte EU-, Bundes-, Landes- und kommunale Portale werden auf neue Bekanntmachungen geprüft."
+      },
+      "3": {
+        "title": "Abgleichen und priorisieren",
+        "text": "Jede neue Ausschreibung wird mit Ihrem Profil abgeglichen, bei Bedarf übersetzt und mit kurzer Begründung eingeordnet."
+      },
+      "4": {
+        "title": "Liefern und verfeinern",
+        "text": "Ihr Team erhält die Auswahl am Tag der Veröffentlichung per E-Mail. Ihr Feedback fließt in die nächste Runde ein."
+      }
+    },
+    "references": {
+      "title": "Auszug aus unseren Referenzen",
+      "sources": {
+        "label": "Quellen für die Ausschreibungssuche",
+        "text": "Ausschreibungsassistent für ein europäisches Bauunternehmen, das die Recherche über 15 europäische Quellen bündelt, übersetzt und priorisiert."
+      },
+      "cost": {
+        "label": "Kostenersparnis",
+        "text": "Für ein deutsches Ingenieurbüro erreichen wir 72 % Kostenersparnis durch unsere Software bei gleichzeitig deutlich besseren Ergebnissen und dadurch erheblicher Zeitersparnis."
+      },
+      "time": {
+        "label": "Zeitersparnis",
+        "text": "Für ein deutsches Industrieunternehmen sparen wir 95 % der Zeit durch bessere Ergebnisse, gezielte Recherche und Vorpriorisierung aller Ausschreibungen anhand exakter Analyse aller Ausschreibungsunterlagen."
+      }
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "1": {
+        "q": "Was ist eine KI-Ausschreibungssuche?",
+        "a": "Eine KI-Ausschreibungssuche prüft neue öffentliche Ausschreibungen automatisch gegen Ihr Firmenprofil. Statt starrer Stichwortfilter bewertet die KI den Inhalt jeder Bekanntmachung und begründet, warum eine Ausschreibung passt – oder warum nicht."
+      },
+      "2": {
+        "q": "Brauche ich eine Ausschreibungsplattform wie DTAD oder Vergabe24?",
+        "a": "Nein. Haben Sie bereits einen Zugang, werten wir die darüber verfügbaren Meldungen aus (Option 1). Alternativ bündeln wir passende EU-, Bundes-, Landes- und kommunale Portale direkt aus öffentlichen Quellen (Option 2)."
+      },
+      "3": {
+        "q": "Wie erhalte ich die Ergebnisse?",
+        "a": "Per E-Mail am Tag der Veröffentlichung: eine priorisierte Auswahl mit Begründung, Angebotsfrist und Link zur Originalquelle für jede Ausschreibung."
+      },
+      "4": {
+        "q": "Kann der Assistent fremdsprachige Ausschreibungen verarbeiten?",
+        "a": "Ja. Fremdsprachige Bekanntmachungen werden automatisch in Ihre Zielsprache übersetzt, sodass Sie auch Ausschreibungen aus anderen europäischen Ländern bewerten können."
+      },
+      "5": {
+        "q": "Was passiert, wenn ich eine passende Ausschreibung gefunden habe?",
+        "a": "Dann übernimmt der Ausschreibungs-Ausfüll-Assistent: Er strukturiert Anforderungen und Fristen und bereitet wiederkehrende Angaben aus Ihren freigegebenen Unternehmensdaten vor. Die Entscheidung über die Teilnahme bleibt bei Ihrem Team."
+      }
+    },
+    "related": {
+      "title": "Mehr erfahren",
+      "fill": "Ausschreibungen mit dem Ausfüll-Assistenten vorbereiten",
+      "fillText": "Anforderungen, Fristen und wiederkehrende Angaben strukturieren, sobald Sie eine Ausschreibung gefunden haben.",
+      "analysis": "Ausschreibungen mit KI analysieren",
+      "analysisText": "Passung und Mindestkriterien prüfen, bevor Sie in ein Angebot investieren.",
+      "blog": "Ausschreibungen: In der Theorie großartig, in der Praxis herausfordernd",
+      "blogText": "Blogartikel: Warum Ausschreibungen für viele Unternehmen so anspruchsvoll sind."
+    },
+    "cta": {
+      "title": "Finden Sie die Ausschreibungen, die sich lohnen",
+      "description": "Buchen Sie eine kostenlose Demo. Wir zeigen Ihnen, welche Ausschreibungen unsere KI für Ihr Unternehmen gefunden hätte.",
+      "buttonText": "Kostenlose Demo buchen"
+    }
   }
 }

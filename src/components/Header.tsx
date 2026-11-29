@@ -101,6 +101,7 @@ const Header = ({ onBooking }: HeaderProps) => {
   };
 
   const serviceLinks = [
+    { path: ROUTE_PATHS.tenderSearch[currentLang], label: t('navigation.servicesMenu.tenderSearch') },
     { path: ROUTE_PATHS.tenderAssistant[currentLang], label: t('navigation.servicesMenu.tenderAssistant') },
     { path: '/services/workshops', label: t('navigation.servicesMenu.workshops') },
     { path: '/services/process-audit', label: t('navigation.servicesMenu.processAudit') },

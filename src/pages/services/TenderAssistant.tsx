@@ -7,6 +7,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import SEO from "@/components/SEO";
+import ServiceName from "@/components/ServiceName";
 import { BLOG_PATHS, ROUTE_PATHS } from "@/data/localizedRoutes";
 import { X_DEFAULT_LANG, normalizeLang, type Lang } from "@/data/site";
 import { buildServicePageGraph } from "@/lib/structuredData";
@@ -211,7 +212,7 @@ const TenderAssistant = ({ lang }: { lang?: Lang }) => {
         >
           <div className="text-center mb-16 max-w-4xl mx-auto">
             <h1 lang={currentLang} className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 break-words hyphens-auto bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-              {t('tenderAssistant.title')}
+              <ServiceName name={t('tenderAssistant.title')} highlight={t('tenderAssistant.titleHighlight')} tone="green" />
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8">
               {t('tenderAssistant.subtitle')}

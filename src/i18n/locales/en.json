@@ -715,16 +715,17 @@
     "contact": "Contact",
     "bookConsultation": "Book Consultation",
     "servicesMenu": {
-      "tenderAssistant": "Tender Assistant",
+      "tenderAssistant": "Tender Fill Assistant",
       "workshops": "AI & Automation Workshops",
       "processAudit": "Process Audit & Process Automation",
       "automation": "Custom Automation Services",
       "aiChatbot": "AI Chatbots Internal & External",
-      "aiCompliance": "AI Compliance Consulting (EU AI Act)"
+      "aiCompliance": "AI Compliance Consulting (EU AI Act)",
+      "tenderSearch": "Tender Search Assistant"
     }
   },
   "tenderAssistant": {
-    "title": "Tender Assistant",
+    "title": "Tender Fill Assistant",
     "subtitle": "Assess tenders faster, work through them in a structured way and prepare standard answers in advance.",
     "shortDescription": "Win more tenders with AI-powered project management and auto-fill — faster, more accurate, fewer errors.",
     "challengesTitle": "The Challenges",
@@ -826,7 +827,8 @@
         "label": "How to Save Hours on RFP Responses Without Sacrificing Quality",
         "description": "Blog article on AI-assisted RFP automation."
       }
-    }
+    },
+    "titleHighlight": "Fill"
   },
   "newsletter": {
     "title": "Crux Consulting Newsletter",
@@ -870,5 +872,122 @@
     "advertising": "Marketing, provided by Google and Apollo.io",
     "advertisingDesc": "Identifies which companies visits come from and measures advertising.",
     "gpc": "Your browser sends a privacy signal (Global Privacy Control), so analytics and marketing stay off."
+  },
+  "tenderSearch": {
+    "title": "Tender Search Assistant",
+    "titleHighlight": "Search",
+    "shortDescription": "Find better tenders faster: AI matches new public tenders with your services every day and delivers a reasoned, prioritised shortlist to your sales team.",
+    "seo": {
+      "title": "AI Tender Search Assistant – Find Matching Tenders | Crux Consulting",
+      "description": "AI tender search for companies: new tenders from DTAD, Vergabe24 or EU, federal, state and municipal portals are matched to your company profile daily, translated and prioritised."
+    },
+    "subtitle": "Find better tenders faster.",
+    "intro": "Our AI matches new public tenders with your services and your company. On the day of publication, your sales team automatically receives a reasoned, prioritised selection – and sees where a bid is worth it.",
+    "answer": {
+      "title": "In short",
+      "text": "The Tender Search Assistant by Crux Consulting is an AI-based tender search. It monitors your existing tender platform or selected public procurement portals, compares every new notice with your company profile, translates foreign-language tenders and sends you only the relevant ones by email – each with a reason, the deadline and a link to the original source."
+    },
+    "paths": {
+      "title": "Two ways to the right tender",
+      "option1": {
+        "label": "Option 1 – With your existing access",
+        "title": "Your tender platform",
+        "text": "Already using a platform such as DTAD or Vergabe24? We evaluate the notices available through your access against your company profile and automatically translate any language into your target language where needed."
+      },
+      "option2": {
+        "label": "Option 2 – Directly from public sources",
+        "title": "Bundle multiple procurement portals",
+        "text": "We select EU, federal, state and municipal portals that suit your company and merge their notices into one shared overview."
+      },
+      "both": "Either way, you receive matching tenders with a reason, deadline and link to the original source – more precise than ever and cheaper* than option 1.",
+      "footnote": "*Some of our clients cancel their tender platforms entirely and switch to option 2 with us."
+    },
+    "strengths": {
+      "title": "What makes our solution so strong",
+      "1": {
+        "title": "Tailored to you",
+        "text": "An AI that gets to know your company and products from your website, past tenders and other information."
+      },
+      "2": {
+        "title": "Joint fine-tuning",
+        "text": "Together we keep training the AI and adjust the requirements precisely to you."
+      },
+      "3": {
+        "title": "Continuous improvement",
+        "text": "You receive the results in your inbox by email, tailored to you. Want changes, or individual results are not quite right yet? Then we adjust them."
+      },
+      "learns": "The system learns and keeps getting better."
+    },
+    "steps": {
+      "title": "How the tender search works",
+      "1": {
+        "title": "Learn your profile",
+        "text": "The AI builds a company profile from your website, past tenders and the information you share."
+      },
+      "2": {
+        "title": "Monitor sources",
+        "text": "Your existing platform access or selected EU, federal, state and municipal portals are checked for new notices."
+      },
+      "3": {
+        "title": "Match and prioritise",
+        "text": "Every new tender is compared with your profile, translated if necessary and ranked with a short reason."
+      },
+      "4": {
+        "title": "Deliver and refine",
+        "text": "Your team receives the shortlist by email on the day of publication. Your feedback flows into the next round."
+      }
+    },
+    "references": {
+      "title": "Excerpt from our references",
+      "sources": {
+        "label": "sources for tender search",
+        "text": "Tender assistant for a European construction company that bundles, translates and prioritises research across 15 European sources."
+      },
+      "cost": {
+        "label": "cost savings",
+        "text": "For a German engineering firm we achieve 72% cost savings with our software, with significantly better results and therefore considerable time savings."
+      },
+      "time": {
+        "label": "time savings",
+        "text": "For a German industrial company we save 95% of the time through better results, targeted research and pre-prioritisation of all tenders based on precise analysis of all tender documents."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "1": {
+        "q": "What is an AI tender search?",
+        "a": "An AI tender search automatically checks new public tenders against your company profile. Instead of keyword filters, the AI evaluates the content of each notice and explains why a tender fits – or why it does not."
+      },
+      "2": {
+        "q": "Do I need a tender platform such as DTAD or Vergabe24?",
+        "a": "No. If you already have access, we evaluate the notices available through it (option 1). Alternatively, we bundle suitable EU, federal, state and municipal portals directly from public sources (option 2)."
+      },
+      "3": {
+        "q": "How do I receive the results?",
+        "a": "By email, on the day of publication: a prioritised selection with a reason, the submission deadline and a link to the original source for every tender."
+      },
+      "4": {
+        "q": "Can the assistant handle tenders in other languages?",
+        "a": "Yes. Foreign-language notices are automatically translated into your target language, so tenders from other European countries can be assessed too."
+      },
+      "5": {
+        "q": "What happens after I find a suitable tender?",
+        "a": "The Tender Fill Assistant takes over: it structures requirements and deadlines and prepares recurring answers from your approved company data. The decision to bid stays with your team."
+      }
+    },
+    "related": {
+      "title": "Learn more",
+      "fill": "Prepare tenders with the Tender Fill Assistant",
+      "fillText": "Structure requirements, deadlines and recurring answers once you have found a tender.",
+      "analysis": "Analyse tenders with AI",
+      "analysisText": "Check fit and mandatory criteria before investing in a bid.",
+      "blog": "Tenders: Great in Theory, Tough on Companies in Reality",
+      "blogText": "Blog article: why tenders are so demanding for many companies."
+    },
+    "cta": {
+      "title": "Find the tenders that are worth it",
+      "description": "Book a free demo. We show you which tenders our AI would have found for your company.",
+      "buttonText": "Book a free demo"
+    }
   }
 }
