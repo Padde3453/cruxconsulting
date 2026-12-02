@@ -535,7 +535,8 @@
     "legalInfo": {
       "title": "Legal Information",
       "phone": "Phone",
-      "email": "Email"
+      "email": "Email",
+      "emailAddress": "contact@crux-consulting.ai"
     },
     "responsibleContent": {
       "title": "Responsible for Content"
@@ -543,7 +544,7 @@
     "companyStatus": {
       "title": "Company Status",
       "description": "This company is registered in Germany and operates under German law.",
-      "taxNumber": "Tax number: 117/136/30960",
+      "taxNumber": "VAT ID: DE404020694",
       "registration": "Registered: Handelsregister B München",
       "registrationNumber": "HRB 284621",
       "bankDetails": "Bank details:",

@@ -535,7 +535,8 @@
     "legalInfo": {
       "title": "Angaben gemäß § 5 TMG",
       "phone": "Telefon",
-      "email": "E-Mail"
+      "email": "E-Mail",
+      "emailAddress": "kontakt@crux-consulting.ai"
     },
     "responsibleContent": {
       "title": "Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV"
@@ -543,7 +544,7 @@
     "companyStatus": {
       "title": "Unternehmensstatus",
       "description": "Dieses Unternehmen ist in Deutschland registriert und unterliegt deutschem Recht.",
-      "taxNumber": "Steuernummer: 117/136/30960",
+      "taxNumber": "Umsatzsteuer-ID: DE404020694",
       "registration": "Eingetragen: Handelsregister B München",
       "registrationNumber": "HRB 284621",
       "bankDetails": "Bankverbindung:",
