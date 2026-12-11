@@ -17,19 +17,24 @@
 
 .crux-reference-group {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 24px;
   padding-right: 24px;
 }
 
+/* One height and one default width for every card; only a long quote widens its card. */
 .crux-reference-card {
-  width: var(--reference-card-width, 360px);
+  --reference-card-base: 360px;
+  --reference-card-height: 282px;
+  width: calc(48px + (var(--reference-card-base) - 48px) * var(--reference-width-factor, 1));
+  height: var(--reference-card-height);
   box-shadow: inset 0 1px 0 rgb(1 147 127 / 15%);
 }
 
 @media (max-width: 639px) {
   .crux-reference-card {
-    width: min(320px, calc(100vw - 64px));
+    --reference-card-base: 300px;
+    --reference-card-height: 310px;
   }
 }
 
@@ -48,7 +53,7 @@
 @media (prefers-reduced-motion: reduce) {
   .crux-reference-row { overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .crux-reference-track { width: 100%; animation: none; }
-  .crux-reference-group { display: grid; align-items: start; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding-right: 0; }
+  .crux-reference-group { display: grid; align-items: stretch; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding-right: 0; }
   .crux-reference-group[aria-hidden="true"], .crux-references .crux-reference-duplicate { display: none; }
   .crux-reference-card { width: 100%; height: auto; }
 }

@@ -16,9 +16,14 @@ const copy = {
   },
 };
 
-function referenceCardWidth(item: CustomerReference) {
+// Quotes up to this length fit the default card; a longer one widens its card
+// in proportion so every card keeps the same height.
+const DEFAULT_QUOTE_CAPACITY = 180;
+
+function referenceWidthFactor(item: CustomerReference) {
   const contentLength = Math.max(item.quote.de.length, item.quote.en.length);
-  return Math.min(480, Math.max(340, Math.round((300 + contentLength * 0.55) / 20) * 20));
+  if (contentLength <= DEFAULT_QUOTE_CAPACITY) return 1;
+  return Number((contentLength / 170).toFixed(2));
 }
 
 function ReferenceCard({ item, language, duplicate }: {
@@ -30,16 +35,16 @@ function ReferenceCard({ item, language, duplicate }: {
     <figure
       aria-hidden={duplicate || undefined}
       data-reference-id={item.id}
-      style={{ '--reference-card-width': `${referenceCardWidth(item)}px` } as CSSProperties}
+      style={{ '--reference-width-factor': referenceWidthFactor(item) } as CSSProperties}
       className={`crux-reference-card flex shrink-0 flex-col rounded-2xl border border-gray-700 bg-gray-900 p-6 ${duplicate ? 'crux-reference-duplicate' : ''}`}
     >
-      <blockquote className="text-base leading-relaxed text-white">
+      <blockquote className="pb-4 text-base leading-relaxed text-white">
         <p>
           <Quote aria-hidden="true" className="mr-2 inline h-5 w-5 -translate-y-1 text-brand-green" />
           “{item.quote[language]}”
         </p>
       </blockquote>
-      <figcaption className="mt-4 flex items-center gap-3 border-t border-gray-700 pt-3">
+      <figcaption className="mt-auto flex items-center gap-3 border-t border-gray-700 pt-3">
         <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/20 font-medium text-white">
           {item.name.charAt(0)}
         </span>
