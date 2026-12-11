@@ -6,3 +6,4 @@
 - Absolute canonical/hreflang/og/sitemap URLs use `SITE_URL` from `src/data/site.ts` (www host) — why: apex redirects to www.
 - `vite.config.ts` plugin `crux-prerender` (build only, fail-soft) writes `dist/sitemap.xml` and prerenders `prerenderPaths` with the real React components into `dist/<path>/index.html`; the client still mounts with `createRoot` — why: real initial HTML without a framework migration or bot-only content.
 - `public/sitemap.xml` is regenerated with `bun scripts/generate-sitemap.ts` from the same builder (`scripts/sitemap.ts`); only page-specific lastmod dates are emitted — why: no fake freshness signals.
+- Customer references live as typed bilingual content in `src/data/references.ts`, rendered by `ReferencesSection` with scoped CSS; repeated cards are hidden from assistive technology and reduced-motion users see a static grid — why: maintain one approved source and keep scrolling references readable without animation.

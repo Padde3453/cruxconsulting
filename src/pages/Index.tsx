@@ -12,6 +12,7 @@ import FloatingElements from "@/components/FloatingElements";
 import WhyCruxSection from "@/components/WhyCruxSection";
 import BlogPreviewSection from "@/components/BlogPreviewSection";
 import EinsteinQuoteSection from "@/components/EinsteinQuoteSection";
+import ReferencesSection from "@/components/ReferencesSection";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -69,6 +70,8 @@ const Index = () => {
 
       {/* Services Section */}
       <ServicesSection onBooking={handleBooking} />
+
+      <ReferencesSection />
 
       {/* Einstein Quote Section */}
       <div 
