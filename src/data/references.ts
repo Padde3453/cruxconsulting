@@ -50,7 +50,7 @@ export const customerReferences: CustomerReference[] = [
     company: 'OWS',
     quote: {
       de: 'Super schnelle und effiziente Arbeit und wir haben dank des neuen Lösungsansatzes sehr viel zeit und Geld gespart',
-      en: 'Extremely fast and efficient work. Thanks to the new approach, we saved a great deal of time and money.',
+      en: 'Fast and efficient work. Thanks to the new approach, we saved a great deal of time and money.',
     },
   },
   {

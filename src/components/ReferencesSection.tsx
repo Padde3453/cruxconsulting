@@ -24,13 +24,13 @@ function ReferenceCard({ item, language, duplicate }: {
     <figure
       aria-hidden={duplicate || undefined}
       data-reference-id={item.id}
-      className={`crux-reference-card flex shrink-0 flex-col rounded-2xl border border-gray-700 bg-gray-900 p-6 sm:p-7 ${duplicate ? 'crux-reference-duplicate' : ''}`}
+      className={`crux-reference-card flex shrink-0 flex-col rounded-2xl border border-gray-700 bg-gray-900 p-6 ${duplicate ? 'crux-reference-duplicate' : ''}`}
     >
-      <Quote aria-hidden="true" className="mb-4 h-7 w-7 shrink-0 text-brand-green" />
+      <Quote aria-hidden="true" className="mb-3 h-7 w-7 shrink-0 text-brand-green" />
       <blockquote className="flex-1 text-base leading-relaxed text-white">
         <p>“{item.quote[language]}”</p>
       </blockquote>
-      <figcaption className="mt-6 flex items-center gap-3 border-t border-gray-700 pt-4">
+      <figcaption className="mt-4 flex items-center gap-3 border-t border-gray-700 pt-3">
         <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/20 font-medium text-white">
           {item.name.charAt(0)}
         </span>
