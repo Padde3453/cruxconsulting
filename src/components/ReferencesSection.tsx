@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Quote } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { customerReferences, type CustomerReference } from '@/data/references';
@@ -15,6 +16,11 @@ const copy = {
   },
 };
 
+function referenceCardWidth(item: CustomerReference) {
+  const contentLength = Math.max(item.quote.de.length, item.quote.en.length);
+  return Math.min(480, Math.max(340, Math.round((300 + contentLength * 0.55) / 20) * 20));
+}
+
 function ReferenceCard({ item, language, duplicate }: {
   item: CustomerReference;
   language: 'de' | 'en';
@@ -24,11 +30,14 @@ function ReferenceCard({ item, language, duplicate }: {
     <figure
       aria-hidden={duplicate || undefined}
       data-reference-id={item.id}
+      style={{ '--reference-card-width': `${referenceCardWidth(item)}px` } as CSSProperties}
       className={`crux-reference-card flex shrink-0 flex-col rounded-2xl border border-gray-700 bg-gray-900 p-6 ${duplicate ? 'crux-reference-duplicate' : ''}`}
     >
-      <Quote aria-hidden="true" className="mb-3 h-7 w-7 shrink-0 text-brand-green" />
-      <blockquote className="flex-1 text-base leading-relaxed text-white">
-        <p>“{item.quote[language]}”</p>
+      <blockquote className="text-base leading-relaxed text-white">
+        <p>
+          <Quote aria-hidden="true" className="mr-2 inline h-5 w-5 -translate-y-1 text-brand-green" />
+          “{item.quote[language]}”
+        </p>
       </blockquote>
       <figcaption className="mt-4 flex items-center gap-3 border-t border-gray-700 pt-3">
         <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/20 font-medium text-white">

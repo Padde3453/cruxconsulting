@@ -11,3 +11,6 @@
 
 - [x] Tone down Marco’s English quote and use wider referral cards with a shared, shorter height.
 - [x] Verify both languages at 393, 768, 1062 and 1280px, full-quote visibility and reduced motion; build checks passed. Global-presence design recommendation only; not implemented or published.
+
+- [x] Replace uniform referral dimensions with compact content-based widths and inline quote marks.
+- [x] Verify both languages at 320, 393, 640, 768, 1062 and 1280px, including natural card heights, complete quotes and reduced motion; build checks passed. Not published.

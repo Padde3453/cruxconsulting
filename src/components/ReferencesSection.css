@@ -17,27 +17,19 @@
 
 .crux-reference-group {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 24px;
   padding-right: 24px;
 }
 
 .crux-reference-card {
-  width: min(320px, calc(100vw - 64px));
+  width: var(--reference-card-width, 360px);
   box-shadow: inset 0 1px 0 rgb(1 147 127 / 15%);
 }
 
-@media (min-width: 640px) {
+@media (max-width: 639px) {
   .crux-reference-card {
-    width: 560px;
-    height: 330px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .crux-reference-card {
-    width: 680px;
-    height: 280px;
+    width: min(320px, calc(100vw - 64px));
   }
 }
 
@@ -56,7 +48,7 @@
 @media (prefers-reduced-motion: reduce) {
   .crux-reference-row { overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .crux-reference-track { width: 100%; animation: none; }
-  .crux-reference-group { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding-right: 0; }
+  .crux-reference-group { display: grid; align-items: start; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding-right: 0; }
   .crux-reference-group[aria-hidden="true"], .crux-references .crux-reference-duplicate { display: none; }
   .crux-reference-card { width: 100%; height: auto; }
 }
