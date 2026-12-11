@@ -1,25 +1,17 @@
-import { useState } from 'react';
-import { Pause, Play, Quote } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { customerReferences, type CustomerReference } from '@/data/references';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import './ReferencesSection.css';
 
 const copy = {
   de: {
-    eyebrow: 'REFERENZEN',
     title: 'Was unsere Kunden sagen',
     subtitle: 'Einblicke in die Zusammenarbeit mit Crux Consulting – direkt von unseren Kunden.',
-    pause: 'Referenzen pausieren',
-    play: 'Referenzen weiterlaufen lassen',
-    translation: '',
   },
   en: {
-    eyebrow: 'CLIENT REFERENCES',
     title: 'What our clients say',
     subtitle: 'Insights into working with Crux Consulting—straight from our clients.',
-    pause: 'Pause references',
-    play: 'Resume references',
-    translation: 'Translated from the original German customer statements.',
   },
 };
 
@@ -76,27 +68,16 @@ export default function ReferencesSection() {
   const { i18n } = useTranslation();
   const language = i18n.language.startsWith('de') ? 'de' : 'en';
   const text = copy[language];
-  const [paused, setPaused] = useState(false);
+  const animation = useScrollAnimation(0.1);
   const firstRow = customerReferences.filter((_, index) => index % 2 === 0);
   const secondRow = customerReferences.filter((_, index) => index % 2 === 1);
 
   return (
-    <section id="references" aria-labelledby="references-heading" className="crux-references relative py-20 sm:py-24" data-paused={paused}>
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-10 text-center">
-          <p className="mb-4 text-sm font-medium tracking-[0.2em] text-brand-green">{text.eyebrow}</p>
+    <section id="references" aria-labelledby="references-heading" className="crux-references relative py-20 sm:py-24">
+      <div className={`mx-auto max-w-7xl px-6 transition-all duration-700 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${animation.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div ref={animation.elementRef} className="mb-10 text-center">
           <h2 id="references-heading" className="mb-6 text-4xl font-bold text-white md:text-5xl">{text.title}</h2>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-300">{text.subtitle}</p>
-          {text.translation && <p className="mt-3 text-sm text-gray-400">{text.translation}</p>}
-          <button
-            type="button"
-            onClick={() => setPaused(value => !value)}
-            className="crux-references-control mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-600 bg-gray-900 px-5 py-2 text-base text-white transition-colors hover:border-brand-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green"
-            aria-pressed={paused}
-          >
-            {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-            {paused ? text.play : text.pause}
-          </button>
         </div>
         <div className="crux-reference-rows space-y-6">
           <ReferenceRow items={firstRow} language={language} />

@@ -1,4 +1,4 @@
 # Current work
 
-- [x] Add the seven approved customer references after homepage services, adapting TryYourWig’s scrolling presentation to Crux.
-- [x] Check German/English content at 320, 393, 806, 1280 and 1920px, pause controls and reduced-motion display; build checks passed. Not published.
+- [x] Simplify references labels, remove controls, resume automatically on pointer exit and add scroll reveal.
+- [x] Verify both languages at 393, 1062 and 1280px, immediate hover resume and reduced-motion display; build checks passed. Not published.

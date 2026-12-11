@@ -27,10 +27,10 @@
   box-shadow: inset 0 1px 0 rgb(1 147 127 / 15%);
 }
 
-.crux-references[data-paused="true"] .crux-reference-track,
-.crux-references:hover .crux-reference-track,
-.crux-references:focus-within .crux-reference-track {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .crux-reference-rows:hover .crux-reference-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes crux-references-scroll {
@@ -47,6 +47,6 @@
   .crux-reference-row { overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .crux-reference-track { width: 100%; animation: none; }
   .crux-reference-group { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding-right: 0; }
-  .crux-reference-group[aria-hidden="true"], .crux-references .crux-reference-duplicate, .crux-references .crux-references-control { display: none; }
+  .crux-reference-group[aria-hidden="true"], .crux-references .crux-reference-duplicate { display: none; }
   .crux-reference-card { width: 100%; }
 }
