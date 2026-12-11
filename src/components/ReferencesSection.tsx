@@ -9,10 +9,14 @@ const copy = {
   de: {
     title: 'Was unsere Kunden sagen',
     subtitle: 'Einblicke in die Zusammenarbeit mit Crux Consulting – direkt von unseren Kunden.',
+    industriesLabel: 'Branchen, für die wir arbeiten',
+    industries: ['Produktion', 'E-Commerce', 'Rechtsanwälte', 'Steuerberatung', 'Architektur', 'Bauwesen'],
   },
   en: {
     title: 'What our clients say',
     subtitle: 'Insights into working with Crux Consulting—straight from our clients.',
+    industriesLabel: 'Industries we work with',
+    industries: ['Manufacturing', 'E-commerce', 'Lawyers', 'Tax consultants', 'Architects', 'Construction'],
   },
 };
 
@@ -83,6 +87,13 @@ export default function ReferencesSection() {
         <div ref={animation.elementRef} className="mb-10 text-center">
           <h2 id="references-heading" className="mb-6 text-4xl font-bold text-white md:text-5xl">{text.title}</h2>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-300">{text.subtitle}</p>
+          <ul aria-label={text.industriesLabel} className="crux-reference-industries mt-6 flex flex-wrap justify-center gap-2 sm:gap-3">
+            {text.industries.map(industry => (
+              <li key={industry} className="max-w-full min-w-0 rounded-full border border-gray-700 px-4 py-2 text-base leading-6 text-gray-300">
+                {industry}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="crux-reference-rows space-y-6">
           <ReferenceRow items={firstRow} language={language} />
