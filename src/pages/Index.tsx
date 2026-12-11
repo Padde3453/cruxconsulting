@@ -25,7 +25,6 @@ const Index = () => {
 
   // Scroll animations for each section
   const whyCruxAnimation = useScrollAnimation();
-  const einsteinAnimation = useScrollAnimation();
   const statsAnimation = useScrollAnimation();
   const contactAnimation = useScrollAnimation();
 
@@ -43,7 +42,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white overflow-x-hidden relative">
+    <div className="min-h-screen bg-gray-900 text-white overflow-x-clip relative">
       <SEO
         title="Crux Consulting — AI-Native Business Consulting"
         description="AI-native consulting for digital transformation, automation, and tender response. Tailored solutions that deliver measurable business outcomes."
@@ -74,16 +73,7 @@ const Index = () => {
       <ReferencesSection />
 
       {/* Einstein Quote Section */}
-      <div 
-        ref={einsteinAnimation.elementRef}
-        className={`transition-all duration-700 ${
-          einsteinAnimation.isVisible 
-            ? 'opacity-100 translate-y-0' 
-            : 'opacity-0 translate-y-10'
-        }`}
-      >
-        <EinsteinQuoteSection />
-      </div>
+      <EinsteinQuoteSection />
 
       {/* Stats Section */}
       <div 

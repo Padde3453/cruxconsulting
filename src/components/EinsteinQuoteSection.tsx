@@ -1,12 +1,82 @@
 
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+// In-memory only: navigation preserves completion; a full reload resets it.
+let revealedThisPageLoad = false;
+const SCROLL_DISTANCE = 1000;
 
 const EinsteinQuoteSection = () => {
   const { t } = useTranslation();
+  const sectionRef = useRef<HTMLElement>(null);
+  const collapseScroll = useRef(false);
+  const [active, setActive] = useState(false);
+  const [complete, setComplete] = useState(revealedThisPageLoad);
+  const [progress, setProgress] = useState(revealedThisPageLoad ? 1 : 0);
+  const quote = `"${t('einstein.quote')}"`;
+  const author = t('einstein.author');
+  const total = quote.length + author.length;
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const enable = () => {
+      setActive(!reducedMotion.matches && !revealedThisPageLoad);
+    };
+    enable();
+    reducedMotion.addEventListener('change', enable);
+    return () => reducedMotion.removeEventListener('change', enable);
+  }, []);
+
+  useEffect(() => {
+    if (!active || complete) return;
+    const onScroll = () => {
+      if (!sectionRef.current) return;
+      const next = Math.min(1, Math.max(0, -sectionRef.current.getBoundingClientRect().top / SCROLL_DISTANCE));
+      setProgress(previous => Math.max(previous, next));
+      if (next === 1) {
+        revealedThisPageLoad = true;
+        collapseScroll.current = true;
+        setComplete(true);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [active, complete]);
+
+  useLayoutEffect(() => {
+    if (!complete || !collapseScroll.current) return;
+    collapseScroll.current = false;
+    // Remove the spent scroll runway without jumping past the following section.
+    window.scrollTo({ top: Math.max(0, window.scrollY - SCROLL_DISTANCE), behavior: 'instant' });
+  }, [complete]);
+
+  const pinned = active && !complete;
+  const fill = !active || complete ? 1 : progress;
+  const renderLetters = (text: string, offset: number) => {
+    let index = offset;
+    return text.split(/(\s+)/).map((word, wordIndex) => {
+      if (/^\s+$/.test(word)) {
+        index += word.length;
+        return word;
+      }
+      return <span className="inline-block" key={wordIndex}>{Array.from(word).map(letter => {
+        const position = index++;
+        const amount = Math.min(1, Math.max(0, fill * total - position));
+        const color = [55, 65, 81].map((channel, channelIndex) =>
+          Math.round(channel + ([237, 237, 234][channelIndex] - channel) * amount));
+        return <span key={position} style={{ color: `rgb(${color.join(',')})` }}>{letter}</span>;
+      })}</span>;
+    });
+  };
 
   return (
-    <section 
-      className="py-32 relative overflow-hidden"
+    <section ref={sectionRef} data-testid="einstein-section" data-reveal-complete={complete}
+      className="relative"
+      style={pinned ? { height: `calc(100svh + ${SCROLL_DISTANCE}px)` } : undefined}
+    >
+    <div
+      className={`${pinned ? 'sticky top-0 h-[100svh]' : active ? 'relative min-h-[100svh]' : 'relative py-32'} flex items-center justify-center overflow-hidden`}
       style={{
         backgroundImage: `url('/lovable-uploads/Computer_hand.png')`,
         backgroundSize: 'cover',
@@ -19,12 +89,15 @@ const EinsteinQuoteSection = () => {
       
       <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
         <blockquote className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 leading-tight">
-          "{t('einstein.quote')}"
+          <span className="sr-only">{quote}</span>
+          <span aria-hidden="true" data-testid="einstein-quote">{renderLetters(quote, 0)}</span>
         </blockquote>
         <cite className="text-xl md:text-2xl text-gray-300 font-medium">
-          {t('einstein.author')}
+          <span className="sr-only">{author}</span>
+          <span aria-hidden="true" data-testid="einstein-author">{renderLetters(author, quote.length)}</span>
         </cite>
       </div>
+    </div>
     </section>
   );
 };
