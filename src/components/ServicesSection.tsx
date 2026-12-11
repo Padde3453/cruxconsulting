@@ -5,9 +5,28 @@ import { CheckCircle, Plus, TrendingUp, Clock, Users, DollarSign } from "lucide-
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import type { ReactNode } from "react";
 
 interface ServicesSectionProps {
   onBooking: () => void;
+}
+
+function ServiceCardReveal({ index, children }: { index: number; children: ReactNode }) {
+  const animation = useScrollAnimation(0.2);
+  const hiddenPosition = index % 2 === 0
+    ? 'opacity-0 -translate-x-[60px] scale-95'
+    : 'opacity-0 -translate-x-[60px] md:translate-x-[60px] scale-95';
+
+  return (
+    <div ref={animation.elementRef} data-testid={`service-card-${index + 1}`}>
+      <div
+        className={`h-full transition-all duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${animation.isVisible ? 'opacity-100 translate-x-0 scale-100' : hiddenPosition}`}
+        style={{ transitionDelay: `${index * 150}ms`, willChange: 'transform, opacity' }}
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
 
 const ServicesSection = ({ onBooking }: ServicesSectionProps) => {
@@ -74,7 +93,6 @@ const ServicesSection = ({ onBooking }: ServicesSectionProps) => {
   ];
 
   const titleAnimation = useScrollAnimation(0.1);
-  const cardsAnimation = useScrollAnimation(0.2);
 
   return (
     <section id="services" className="py-24 relative overflow-x-hidden">
@@ -93,30 +111,12 @@ const ServicesSection = ({ onBooking }: ServicesSectionProps) => {
           <p className="text-gray-300 max-w-3xl mx-auto text-center text-xl font-bold">{t('services.subtitle')}</p>
         </div>
 
-        <div 
-          ref={cardsAnimation.elementRef}
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
           {services.map((service, index) => {
             const IconComponent = service.icon;
-            // Alternating pattern: 0,2 from left | 1,3 from right (desktop)
-            // Mobile: all from left
-            const isEven = index % 2 === 0;
-            const animationClass = cardsAnimation.isVisible 
-              ? 'opacity-100 translate-x-0 scale-100' 
-              : isEven 
-                ? 'opacity-0 -translate-x-[60px] xl:-translate-x-[60px] scale-95' 
-                : 'opacity-0 -translate-x-[60px] xl:translate-x-[60px] scale-95';
             
             return (
-              <div 
-                key={index}
-                className={`transition-all duration-700 ease-out ${animationClass}`}
-                style={{ 
-                  transitionDelay: `${index * 150}ms`,
-                  willChange: 'transform, opacity'
-                }}
-              >
+              <ServiceCardReveal key={index} index={index}>
                 <Card className="bg-gray-900/80 border-gray-700 p-6 backdrop-blur-sm flex flex-col h-full">
                 <div className="flex items-start space-x-3 mb-3">
                   <IconComponent className="text-brand-blue h-8 w-8 shrink-0 mt-1" />
@@ -144,7 +144,7 @@ const ServicesSection = ({ onBooking }: ServicesSectionProps) => {
                     {t('services.learnMore')} <Plus className="ml-2 h-4 w-4" />
                   </Button>
                 </Card>
-              </div>
+              </ServiceCardReveal>
             );
           })}
         </div>
