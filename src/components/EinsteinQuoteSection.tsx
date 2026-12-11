@@ -9,6 +9,8 @@ const SCROLL_DISTANCE = 1000;
 const EinsteinQuoteSection = () => {
   const { t } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const [geometry, setGeometry] = useState({ height: 0, top: 0 });
   const collapseScroll = useRef(false);
   const [active, setActive] = useState(false);
   const [complete, setComplete] = useState(revealedThisPageLoad);
@@ -16,6 +18,24 @@ const EinsteinQuoteSection = () => {
   const quote = `"${t('einstein.quote')}"`;
   const author = t('einstein.author');
   const total = quote.length + author.length;
+
+  useLayoutEffect(() => {
+    const image = imageRef.current;
+    if (!image) return;
+    const measure = () => {
+      const height = image.getBoundingClientRect().height;
+      // Center within the usable screen below the floating navigation.
+      setGeometry({ height, top: (window.innerHeight - height + 120) / 2 });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(image);
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,7 +51,7 @@ const EinsteinQuoteSection = () => {
     if (!active || complete) return;
     const onScroll = () => {
       if (!sectionRef.current) return;
-      const next = Math.min(1, Math.max(0, -sectionRef.current.getBoundingClientRect().top / SCROLL_DISTANCE));
+      const next = Math.min(1, Math.max(0, (geometry.top - sectionRef.current.getBoundingClientRect().top) / SCROLL_DISTANCE));
       setProgress(previous => Math.max(previous, next));
       if (next === 1) {
         revealedThisPageLoad = true;
@@ -42,7 +62,7 @@ const EinsteinQuoteSection = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [active, complete]);
+  }, [active, complete, geometry.top]);
 
   useLayoutEffect(() => {
     if (!complete || !collapseScroll.current) return;
@@ -73,11 +93,13 @@ const EinsteinQuoteSection = () => {
   return (
     <section ref={sectionRef} data-testid="einstein-section" data-reveal-complete={complete}
       className="relative"
-      style={pinned ? { height: `calc(100svh + ${SCROLL_DISTANCE}px)` } : undefined}
+      style={pinned && geometry.height ? { height: geometry.height + SCROLL_DISTANCE } : undefined}
     >
-    <div
-      className={`${pinned ? 'sticky top-0 h-[100svh]' : active ? 'relative min-h-[100svh]' : 'relative py-32'} flex items-center justify-center overflow-hidden`}
+    <div ref={imageRef}
+      className={`${pinned ? 'sticky' : 'relative'} py-32 flex items-center justify-center overflow-hidden`}
       style={{
+        top: pinned ? geometry.top : undefined,
+        minHeight: 'min(800px, 80svh)',
         backgroundImage: `url('/lovable-uploads/Computer_hand.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
