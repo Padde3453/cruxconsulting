@@ -25,7 +25,7 @@
 /* One height and one default width for every card; only a long quote widens its card. */
 .crux-reference-card {
   --reference-card-base: 360px;
-  --reference-card-height: 282px;
+  --reference-card-height: 284px;
   width: calc(48px + (var(--reference-card-base) - 48px) * var(--reference-width-factor, 1));
   height: var(--reference-card-height);
   box-shadow: inset 0 1px 0 rgb(1 147 127 / 15%);
@@ -53,7 +53,8 @@
 @media (prefers-reduced-motion: reduce) {
   .crux-reference-row { overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .crux-reference-track { width: 100%; animation: none; }
-  .crux-reference-group { display: grid; align-items: stretch; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); padding-right: 0; }
+  .crux-reference-group { flex-wrap: wrap; justify-content: center; width: 100%; padding-right: 0; }
   .crux-reference-group[aria-hidden="true"], .crux-references .crux-reference-duplicate { display: none; }
-  .crux-reference-card { width: 100%; height: auto; }
+  /* Same card sizes as the moving rows; a card only grows where a narrow phone cannot fit it. */
+  .crux-reference-card { max-width: 100%; height: auto; min-height: var(--reference-card-height); }
 }
