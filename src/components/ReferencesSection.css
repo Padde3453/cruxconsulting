@@ -22,19 +22,35 @@
   padding-right: 24px;
 }
 
-/* One height and one default width for every card; only a long quote widens its card. */
+/* One height and one default width for every card. Only a quote longer than the
+   default card's capacity widens its card, in proportion to its length. */
 .crux-reference-card {
   --reference-card-base: 360px;
-  --reference-card-height: 284px;
-  width: calc(48px + (var(--reference-card-base) - 48px) * var(--reference-width-factor, 1));
+  --reference-card-height: 213px;
+  --reference-card-padding: 40px;
+  --reference-quote-capacity: 170;
+  --reference-wide-density: 145;
+  width: calc(
+    var(--reference-card-padding) + (var(--reference-card-base) - var(--reference-card-padding)) *
+      max(
+        1,
+        min(
+          var(--reference-quote-length, 0) / var(--reference-wide-density),
+          (var(--reference-quote-length, 0) - var(--reference-quote-capacity)) * 1000
+        )
+      )
+  );
   height: var(--reference-card-height);
+  padding: calc(var(--reference-card-padding) / 2);
   box-shadow: inset 0 1px 0 rgb(1 147 127 / 15%);
 }
 
 @media (max-width: 639px) {
   .crux-reference-card {
     --reference-card-base: 300px;
-    --reference-card-height: 310px;
+    --reference-card-height: 224px;
+    --reference-card-padding: 32px;
+    --reference-wide-density: 150;
   }
 }
 

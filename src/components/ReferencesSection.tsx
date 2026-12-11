@@ -16,16 +16,6 @@ const copy = {
   },
 };
 
-// Quotes up to this length fit the default card; a longer one widens its card
-// in proportion so every card keeps the same height.
-const DEFAULT_QUOTE_CAPACITY = 180;
-
-function referenceWidthFactor(item: CustomerReference) {
-  const contentLength = Math.max(item.quote.de.length, item.quote.en.length);
-  if (contentLength <= DEFAULT_QUOTE_CAPACITY) return 1;
-  return Number((contentLength / 170).toFixed(2));
-}
-
 function ReferenceCard({ item, language, duplicate }: {
   item: CustomerReference;
   language: 'de' | 'en';
@@ -35,23 +25,24 @@ function ReferenceCard({ item, language, duplicate }: {
     <figure
       aria-hidden={duplicate || undefined}
       data-reference-id={item.id}
-      style={{ '--reference-width-factor': referenceWidthFactor(item) } as CSSProperties}
-      className={`crux-reference-card flex shrink-0 flex-col rounded-2xl border border-gray-700 bg-gray-900 p-6 ${duplicate ? 'crux-reference-duplicate' : ''}`}
+      // The stylesheet widens a card only when its quote exceeds the default card's capacity.
+      style={{ '--reference-quote-length': item.quote[language].length } as CSSProperties}
+      className={`crux-reference-card flex shrink-0 flex-col rounded-2xl border border-gray-700 bg-gray-900 ${duplicate ? 'crux-reference-duplicate' : ''}`}
     >
-      <blockquote className="pb-4 text-base leading-relaxed text-white">
+      <blockquote className="text-base leading-6 text-white">
         <p>
           <Quote aria-hidden="true" className="mr-2 inline h-5 w-5 -translate-y-1 text-brand-green" />
           “{item.quote[language]}”
         </p>
       </blockquote>
-      <figcaption className="mt-auto flex items-center gap-3 border-t border-gray-700 pt-3">
-        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/20 font-medium text-white">
+      <figcaption className="mt-auto flex items-center gap-2 border-t border-gray-700 pt-3">
+        <span aria-hidden="true" className="hidden h-8 w-8 shrink-0 sm:flex items-center justify-center rounded-full bg-brand-blue/20 text-sm font-medium text-white">
           {item.name.charAt(0)}
         </span>
-        <div className="min-w-0">
-          <p className="font-medium text-white">{item.name}</p>
-          {item.company && <p className="text-base text-gray-300">{item.company}</p>}
-        </div>
+        <p className="min-w-0 text-base leading-6 text-gray-300">
+          <span className="font-medium text-white">{item.name}</span>
+          {item.company && <> · {item.company}</>}
+        </p>
       </figcaption>
     </figure>
   );
