@@ -70,4 +70,12 @@ export const customerReferences: CustomerReference[] = [
       en: 'The standard solution on the market would have cost us €50,000 each year. Thanks to Crux Consulting, we pay only 6,000.',
     },
   },
+  {
+    id: 'seemann',
+    name: 'M. Seemann',
+    quote: {
+      de: 'Mit CRUX haben wir neben einem klassischen Dienstleister einen echten Berater an der Hand. Komplexe Themen werden zielgerichtet und schlank angegangen, so dass erste Ergebnisse schnell sichtbar sind. Darüber hinaus denkt CRUX über den Tellerrand hinaus, so dass ein echter Mehrwert für uns als Kunde entsteht.',
+      en: 'With Crux we have a genuine advisor at our side, not just a conventional service provider. Complex topics are tackled in a focused, lean way, so first results become visible quickly. Crux also looks beyond the obvious, which creates real added value for us as a customer.',
+    },
+  },
 ];

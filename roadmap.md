@@ -14,3 +14,5 @@
 
 - [x] Replace uniform referral dimensions with compact content-based widths and inline quote marks.
 - [x] Verify both languages at 320, 393, 640, 768, 1062 and 1280px, including natural card heights, complete quotes and reduced motion; build checks passed. Not published.
+- [x] Add the M. Seemann testimonial to the homepage references in German and English.
+- [x] Verify both languages at 393 and 1280px: eight cards, one height, complete quotes, no horizontal overflow; build checks passed. Not published.
