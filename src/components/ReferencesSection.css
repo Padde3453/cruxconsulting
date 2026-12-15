@@ -5,9 +5,15 @@
 
 .crux-reference-row {
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
   mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
 }
+
+.crux-reference-row[data-dragging="true"] { cursor: grabbing; }
+.crux-reference-row:focus-visible { outline: 2px solid #01937f; outline-offset: 4px; }
 
 .crux-reference-track {
   display: flex;
@@ -59,12 +65,6 @@
   }
 }
 
-@media (hover: hover) {
-  .crux-reference-rows:hover .crux-reference-track {
-    animation-play-state: paused;
-  }
-}
-
 @keyframes crux-references-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -72,7 +72,7 @@
 
 /* Every original remains readable without motion; decorative repeats disappear. */
 @media (prefers-reduced-motion: reduce) {
-  .crux-reference-row { overflow: visible; mask-image: none; -webkit-mask-image: none; }
+  .crux-reference-row { overflow: visible; mask-image: none; -webkit-mask-image: none; cursor: auto; user-select: text; }
   .crux-reference-track { width: 100%; animation: none; }
   .crux-reference-group { flex-wrap: wrap; justify-content: center; width: 100%; padding-right: 0; }
   .crux-reference-group[aria-hidden="true"], .crux-references .crux-reference-duplicate { display: none; }

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Quote } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { customerReferences, type CustomerReference } from '@/data/references';
@@ -57,8 +57,109 @@ function ReferenceRow({ items, language, reverse }: {
   language: 'de' | 'en';
   reverse?: boolean;
 }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const track = row.querySelector<HTMLElement>('.crux-reference-track');
+    if (!track) return;
+    let hovered = false;
+    let focused = false;
+    let drag: { id: number; x: number } | null = null;
+    const animation = () => track.getAnimations()[0];
+    const syncPlayback = () => {
+      const current = animation();
+      if (hovered || focused || drag) current?.pause();
+      else current?.play();
+    };
+    // Change the running loop's time, not its transform: release resumes at the
+    // dragged position, and wrapping either direction never exposes empty space.
+    const move = (pixels: number) => {
+      const current = animation();
+      const distance = track.scrollWidth / 2;
+      if (!current || !distance) return;
+      const duration = Number(current.effect?.getTiming().duration);
+      if (!duration) return;
+      const time = Number(current.currentTime ?? 0) + pixels * duration / distance * (reverse ? 1 : -1);
+      current.currentTime = ((time % duration) + duration) % duration;
+    };
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = true;
+      syncPlayback();
+    };
+    const leave = () => { hovered = false; syncPlayback(); };
+    const down = (event: PointerEvent) => {
+      if (event.button !== 0 || !event.isPrimary || !animation()) return;
+      if (event.pointerType === 'mouse') event.preventDefault();
+      if (document.activeElement === row) row.blur();
+      drag = { id: event.pointerId, x: event.clientX };
+      row.setPointerCapture(event.pointerId);
+      row.dataset.dragging = 'true';
+      syncPlayback();
+    };
+    const pointerMove = (event: PointerEvent) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      move(event.clientX - drag.x);
+      drag.x = event.clientX;
+    };
+    const end = (event: PointerEvent) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      drag = null;
+      delete row.dataset.dragging;
+      if (row.hasPointerCapture(event.pointerId)) row.releasePointerCapture(event.pointerId);
+      syncPlayback();
+    };
+    const wheel = (event: WheelEvent) => {
+      const delta = event.shiftKey ? event.deltaY : event.deltaX;
+      if (!delta || (!event.shiftKey && Math.abs(event.deltaY) > Math.abs(delta)) || !animation()) return;
+      event.preventDefault();
+      move(-delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? row.clientWidth : 1));
+    };
+    const focus = () => { focused = row.matches(':focus-visible'); syncPlayback(); };
+    const blur = () => { focused = false; syncPlayback(); };
+    const key = (event: KeyboardEvent) => {
+      if (!animation() || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? 240 : -240);
+    };
+    row.addEventListener('pointerenter', enter);
+    row.addEventListener('pointerleave', leave);
+    row.addEventListener('pointerdown', down);
+    row.addEventListener('pointermove', pointerMove);
+    row.addEventListener('pointerup', end);
+    row.addEventListener('pointercancel', end);
+    row.addEventListener('lostpointercapture', end);
+    row.addEventListener('wheel', wheel, { passive: false });
+    row.addEventListener('focus', focus);
+    row.addEventListener('blur', blur);
+    row.addEventListener('keydown', key);
+    return () => {
+      row.removeEventListener('pointerenter', enter);
+      row.removeEventListener('pointerleave', leave);
+      row.removeEventListener('pointerdown', down);
+      row.removeEventListener('pointermove', pointerMove);
+      row.removeEventListener('pointerup', end);
+      row.removeEventListener('pointercancel', end);
+      row.removeEventListener('lostpointercapture', end);
+      row.removeEventListener('wheel', wheel);
+      row.removeEventListener('focus', focus);
+      row.removeEventListener('blur', blur);
+      row.removeEventListener('keydown', key);
+    };
+  }, [reverse, language]);
+
   return (
-    <div className={`crux-reference-row ${reverse ? 'crux-reference-row-reverse' : ''}`}>
+    <div
+      ref={rowRef}
+      role="region"
+      tabIndex={0}
+      aria-label={language === 'de'
+        ? `Kundenreferenzen, Reihe ${reverse ? 2 : 1}. Ziehen, wischen oder Pfeiltasten verwenden.`
+        : `Client testimonials, row ${reverse ? 2 : 1}. Drag, swipe or use arrow keys.`}
+      className={`crux-reference-row ${reverse ? 'crux-reference-row-reverse' : ''}`}
+    >
       <div className="crux-reference-track">
         {[0, 1].map(group => (
           <div key={group} className="crux-reference-group" aria-hidden={group > 0 || undefined}>
