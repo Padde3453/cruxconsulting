@@ -2,6 +2,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@4'
 import { verifyTurnstile } from '../_shared/turnstile.ts'
+import { OPENBOT_CONTACT_WEBHOOK_URL, signedContactWebhook } from './webhook.ts'
 
 const BodySchema = z.object({
   name: z.string().trim().min(1).max(100),
@@ -61,18 +62,22 @@ Deno.serve(async (req) => {
       return json({ error: 'unexpected' }, 500)
     }
 
-    const webhook = Deno.env.get('CONTACT_WEBHOOK_URL')
+    const signingSecret = Deno.env.get('CONTACT_WEBHOOK_SIGNING_SECRET')
+    // Keep the existing destination until the new signing secret is supplied.
+    const webhook = signingSecret ? OPENBOT_CONTACT_WEBHOOK_URL : Deno.env.get('CONTACT_WEBHOOK_URL')
     if (webhook) {
       try {
-        const res = await fetch(webhook, {
+        const payload = {
+          name: d.name, email: d.email, phone: d.phone, company: d.company,
+          message: d.message, timestamp: new Date().toISOString(),
+          source: 'Crux Consulting Website',
+        }
+        const request = signingSecret ? await signedContactWebhook(payload, signingSecret, row.id) : {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: d.name, email: d.email, phone: d.phone, company: d.company,
-            message: d.message, timestamp: new Date().toISOString(),
-            source: 'Crux Consulting Website',
-          }),
-        })
+          body: JSON.stringify(payload),
+        }
+        const res = await fetch(webhook, request)
         if (res.ok) {
           await supabase.from('contact_submissions').update({ forwarded: true }).eq('id', row.id)
         } else {
